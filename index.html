@@ -8,6 +8,7 @@
 <title>HautaBot — Penjaga Grup WhatsApp</title>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="styles-extra.css">
+<link rel="stylesheet" href="styles-pay.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -182,7 +183,7 @@
 <li>Anti-spam dan sambutan</li>
 <li>Bantuan via WhatsApp</li>
 </ul>
-<a class="btn btn--outline wa-link" href="https://wa.me/6289529422727?text=Halo%2C%20saya%20mau%20paket%201%20bulan%20%28Rp7.000%29.">Pilih paket</a>
+<button class="btn btn--outline js-buy" type="button" data-paket="1-bulan" data-nama="1 Bulan" data-harga="7000" aria-label="Pilih paket 1 Bulan, Rp7.000">Pilih paket</button>
 </article>
 <article class="price-card reveal" data-paket="2-bulan">
 <div class="price-card__top">
@@ -196,7 +197,7 @@
 <li>Pengaturan aturan grup</li>
 <li>Bantuan via WhatsApp</li>
 </ul>
-<a class="btn btn--outline wa-link" href="https://wa.me/6289529422727?text=Halo%2C%20saya%20mau%20paket%202%20bulan%20%28Rp14.000%29.">Pilih paket</a>
+<button class="btn btn--outline js-buy" type="button" data-paket="2-bulan" data-nama="2 Bulan" data-harga="14000" aria-label="Pilih paket 2 Bulan, Rp14.000">Pilih paket</button>
 </article>
 <article class="price-card price-card--featured reveal" data-paket="3-bulan">
 <div class="price-card__top">
@@ -210,7 +211,7 @@
 <li>Prioritas bantuan</li>
 <li>Penyesuaian aturan grup</li>
 </ul>
-<a class="btn btn--primary wa-link" href="https://wa.me/6289529422727?text=Halo%2C%20saya%20mau%20paket%203%20bulan%20%28Rp20.000%29.">Pilih paket</a>
+<button class="btn btn--primary js-buy" type="button" data-paket="3-bulan" data-nama="3 Bulan" data-harga="20000" aria-label="Pilih paket 3 Bulan, Rp20.000">Pilih paket</button>
 </article>
 </div>
 <p class="pricing-note">Trial 24 jam gratis. Harga jelas. Tanpa biaya tersembunyi. Aktivasi dibantu langsung lewat WhatsApp.</p>
@@ -313,6 +314,85 @@
 </div>
 </footer>
 
+<div class="pay-modal" id="pay-modal" hidden>
+<div class="pay-modal__backdrop" data-pay-close></div>
+<div class="pay-modal__panel" role="dialog" aria-modal="true" aria-labelledby="pay-title">
+<button class="pay-modal__close" type="button" data-pay-close aria-label="Tutup dialog pembayaran">×</button>
+<p class="pay-modal__kicker">Paket <span id="pay-package">—</span></p>
+<h2 class="pay-modal__title" id="pay-title">Pilih cara lanjut</h2>
+<p class="pay-modal__price"><span>Rp</span><span id="pay-amount">0</span></p>
+
+<div class="pay-step" data-step="choose">
+<p class="pay-lead">Mau tanya dulu atau langsung bayar? Keduanya sama cepatnya.</p>
+<div class="pay-choices">
+<a class="pay-choice js-pay-wa" href="https://wa.me/6289529422727?text=Halo%20HautaBot.">
+<strong>Chat via WhatsApp</strong>
+<span>Tanya dulu, bayar setelah cocok.</span>
+</a>
+<button class="pay-choice pay-choice--primary js-pay-qris" type="button">
+<strong>Bayar langsung</strong>
+<span>QRIS — bisa dari e-wallet atau m-banking.</span>
+</button>
+</div>
+<p class="pay-modal__note">Pembayaran dikonfirmasi manual. Setelah lunas, Anda diarahkan ke WhatsApp untuk aktivasi.</p>
+</div>
+
+<div class="pay-step" data-step="qris" hidden>
+<div class="pay-status" data-status="pending" role="status" aria-live="polite">
+<span class="pay-status__dot" aria-hidden="true"></span>
+<span class="pay-status__text">Menunggu pembayaran</span>
+</div>
+<div class="qris-box">
+<img class="qris-box__img" src="assets/qris.png" width="260" height="260" alt="Kode QRIS pembayaran HautaBot" data-qris-img>
+<div class="qris-box__placeholder" aria-hidden="true">
+<span>QRIS</span>
+<small>Tempel gambar QRIS Anda di <code>assets/qris.png</code></small>
+</div>
+</div>
+<p class="qris-box__hint">Pindai dengan aplikasi e-wallet atau m-banking, lalu masukkan nominal <strong>Rp<span data-qris-amount>0</span></strong>.</p>
+<dl class="pay-meta">
+<div><dt>Kode pesanan</dt><dd data-order-id>—</dd></div>
+<div><dt>Status</dt><dd data-status-label>Menunggu pembayaran</dd></div>
+</dl>
+<div class="pay-actions">
+<button class="btn btn--primary js-pay-check" type="button">Saya sudah bayar</button>
+<button class="btn btn--quiet" type="button" data-pay-close>Batal</button>
+</div>
+<p class="pay-modal__note js-demo-note" hidden></p>
+</div>
+
+<div class="pay-step" data-step="paid" hidden>
+<div class="pay-success" role="status" aria-live="polite">
+<span class="pay-success__icon" aria-hidden="true">✓</span>
+<div>
+<strong>Pembayaran berhasil</strong>
+<p>Pesanan <span data-order-id>—</span> sudah lunas. Lanjut ke WhatsApp untuk aktivasi.</p>
+</div>
+</div>
+<div class="pay-actions">
+<a class="btn btn--primary js-pay-wa-paid" href="https://wa.me/6289529422727?text=Halo%20HautaBot.">Buka WhatsApp sekarang</a>
+</div>
+<p class="pay-redirect-note js-redirect-note" hidden>Otomatis membuka WhatsApp dalam <span data-redirect-countdown>8</span> detik…</p>
+
+<form class="rating" data-rating-form>
+<p class="rating__title">Beri rating layanan</p>
+<div class="rating__stars" role="radiogroup" aria-label="Rating 1 sampai 5 bintang">
+<button class="rating__star" type="button" role="radio" aria-checked="false" aria-label="1 bintang" data-value="1">★</button>
+<button class="rating__star" type="button" role="radio" aria-checked="false" aria-label="2 bintang" data-value="2">★</button>
+<button class="rating__star" type="button" role="radio" aria-checked="false" aria-label="3 bintang" data-value="3">★</button>
+<button class="rating__star" type="button" role="radio" aria-checked="false" aria-label="4 bintang" data-value="4">★</button>
+<button class="rating__star" type="button" role="radio" aria-checked="false" aria-label="5 bintang" data-value="5">★</button>
+</div>
+<textarea class="rating__text" name="komentar" rows="2" maxlength="400" placeholder="Cerita singkat tentang layanan (opsional)"></textarea>
+<button class="btn btn--outline" type="submit">Kirim rating</button>
+<p class="rating__done" hidden></p>
+</form>
+</div>
+</div>
+</div>
+
+<button class="pay-resume" id="pay-resume" type="button" hidden></button>
+
 <nav class="tab-bar" id="tab-bar" aria-label="Navigasi utama">
 <a class="tab-link is-active" href="#hero" data-tab="hero" aria-current="page">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9H4v-9Z"/><path d="M9 20v-6h6v6"/></svg>
@@ -336,6 +416,8 @@
 </a>
 </nav>
 
+<script src="config.js" defer></script>
 <script src="app.js" defer></script>
+<script src="payments.js" defer></script>
 </body>
 </html>
