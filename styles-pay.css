@@ -465,3 +465,29 @@ body.is-locked {
   border-color: rgba(255, 255, 255, 0.16);
   background: transparent;
 }
+
+.qris-download {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 8px;
+  margin: 0 auto 14px;
+  padding: 8px 15px;
+  border: 1px solid rgba(231, 184, 106, 0.35);
+  border-radius: 999px;
+  color: var(--gold-soft);
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: rgba(231, 184, 106, 0.04);
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.qris-download:hover {
+  border-color: var(--gold);
+  background: rgba(231, 184, 106, 0.1);
+}
+
+.qris-download svg {
+  width: 16px;
+  height: 16px;
+}

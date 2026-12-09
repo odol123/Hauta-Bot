@@ -78,6 +78,7 @@ function initPayments() {
     statusLabel: $('[data-status-label]'),
     orderIds: $$('[data-order-id]'),
     qrisImg: $('[data-qris-img]'),
+    qrisDownload: $('.js-qris-download'),
     qrisAmounts: $$('[data-qris-amount]'),
     check: $('.js-pay-check'),
     note: $('.js-demo-note'),
@@ -495,9 +496,17 @@ function initPayments() {
   }
 
   if (els.qrisImg) {
-    const hideBroken = () => els.qrisImg.classList.add('is-missing');
+    const showDownload = () => els.qrisDownload?.removeAttribute('hidden');
+    const hideBroken = () => {
+      els.qrisImg.classList.add('is-missing');
+      els.qrisDownload?.setAttribute('hidden', '');
+    };
+    els.qrisImg.addEventListener('load', showDownload);
     els.qrisImg.addEventListener('error', hideBroken);
-    if (els.qrisImg.complete && els.qrisImg.naturalWidth === 0) hideBroken();
+    if (els.qrisImg.complete) {
+      if (els.qrisImg.naturalWidth === 0) hideBroken();
+      else showDownload();
+    }
   }
 
   document.addEventListener('keydown', (event) => {
